@@ -1,0 +1,58 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  # renovate: datasource=docker depName=hugomods/hugo
+  HUGO_IMAGE: hugomods/hugo:exts-0.154.5@sha256:dcbc5b53c4e53bb74a7c986caf58a3954395a1e9d8dc9bb492f2c610a7cf6eb0
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Build
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD:/src" -w /src "$HUGO_IMAGE" hugo --minify --gc
+          test -s public/index.html
+
+      - name: Deploy to web-01
+        env:
+          DEPLOY_KEY: ${{ secrets.BLOG_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.WEB01_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # The key is forced to `rrsync -wo /srv/site` on the server: write-only, that directory only.
+          rsync -rlz --checksum --delete --chmod=D755,F644 \
+            -e "ssh -i $HOME/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            public/ blog@web-01.hupfauer.one:
+
+      - name: Check site
+        run: |
+          for u in https://hupfauer.one/ https://hupfauer.one/index.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$u")
+            echo "$u -> $code"; test "$code" = 200
+          done
+
+      - name: Remove key
+        if: always()
+        run: rm -f ~/.ssh/deploy
