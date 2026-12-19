@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", "docker:pinDigests", "helpers:pinGitHubActionDigests"],
   "timezone": "Europe/Berlin",
-  "schedule": ["before 6am on saturday"],
+  "schedule": ["before 6am"],
   "automerge": false,
   "labels": ["dependencies"],
   "customManagers": [
