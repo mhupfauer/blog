@@ -9,6 +9,11 @@ Hugo + PaperMod, built and pushed to web-01 by GitHub Actions on every push to `
 Edit, set `draft: false`, commit, push to `main`. Live within about a minute
 (see the **deploy** run under Actions).
 
+## Apps
+
+Support and privacy pages for apps live under `/apps/`. Add an app by copying `data/apps/driftholm.yaml`
+to `data/apps/<name>.yaml`; it gets `/apps/<name>/support/` and `/apps/<name>/privacy/`.
+
 ## Local preview
 
     hugo server -D
