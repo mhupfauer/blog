@@ -17,11 +17,15 @@ This policy explains what personal data {{ $app.name }} for {{ $app.platforms.en
 {{ if $app.gameCenter }}
 ### Game Center
 
-Online play, friends, achievements and leaderboards use Apple's Game Center. When you are signed in, Game Center gives the app your nickname and player ID, shows them to the players you meet, and carries the moves of online games between devices. Apple runs Game Center under its own [privacy policy](https://www.apple.com/legal/privacy/). The app uses this data only for the game you are playing; no server of mine stores it.
+{{ with $app.gameCenterText }}{{ .en }}{{ else }}Online play, friends, achievements and leaderboards use Apple's Game Center. When you are signed in, Game Center gives the app your nickname and player ID, shows them to the players you meet, and carries the moves of online games between devices. Apple runs Game Center under its own [privacy policy](https://www.apple.com/legal/privacy/). The app uses this data only for the game you are playing; no server of mine stores it.{{ end }}
 {{ end }}{{ if $app.purchases }}
 ### In-app purchases
 
 Purchases are handled entirely by Apple. The app only learns which purchases your Apple Account owns; I never see your name or payment details. Apple's sales reports to me do not identify you.
+{{ end }}{{ range $app.notes }}
+### {{ .title.en }}
+
+{{ .text.en }}
 {{ end }}
 ### App Store statistics and crash reports
 
@@ -65,11 +69,15 @@ Diese Erklärung beschreibt, welche personenbezogenen Daten {{ $app.name }} für
 {{ if $app.gameCenter }}
 ### Game Center
 
-Online-Spiel, Freunde, Erfolge und Bestenlisten laufen über Apples Game Center. Wenn du angemeldet bist, übergibt Game Center der App deinen Spitznamen und deine Spieler-ID, zeigt sie den Leuten, mit denen du spielst, und überträgt die Züge von Online-Partien zwischen den Geräten. Apple betreibt Game Center nach seiner eigenen [Datenschutzrichtlinie](https://www.apple.com/de/legal/privacy/). Die App nutzt diese Daten nur für die laufende Partie; kein Server von mir speichert sie.
+{{ with $app.gameCenterText }}{{ .de }}{{ else }}Online-Spiel, Freunde, Erfolge und Bestenlisten laufen über Apples Game Center. Wenn du angemeldet bist, übergibt Game Center der App deinen Spitznamen und deine Spieler-ID, zeigt sie den Leuten, mit denen du spielst, und überträgt die Züge von Online-Partien zwischen den Geräten. Apple betreibt Game Center nach seiner eigenen [Datenschutzrichtlinie](https://www.apple.com/de/legal/privacy/). Die App nutzt diese Daten nur für die laufende Partie; kein Server von mir speichert sie.{{ end }}
 {{ end }}{{ if $app.purchases }}
 ### In-App-Käufe
 
 Käufe wickelt vollständig Apple ab. Die App erfährt nur, welche Käufe zu deinem Apple-Konto gehören; deinen Namen oder deine Zahlungsdaten sehe ich nie. Apples Verkaufsberichte an mich lassen keinen Rückschluss auf dich zu.
+{{ end }}{{ range $app.notes }}
+### {{ .title.de }}
+
+{{ .text.de }}
 {{ end }}
 ### App-Store-Statistiken und Absturzberichte
 
