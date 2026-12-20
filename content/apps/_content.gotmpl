@@ -1,0 +1,41 @@
+{{- /* For each file in data/apps/: /apps/<name>/ (overview), /apps/<name>/support/ and
+       /apps/<name>/privacy/, all in English and German. */ -}}
+{{- range $slug, $app := site.Data.apps }}
+  {{- $date := time.AsTime $app.updated }}
+  {{- $ctx := dict "slug" $slug "app" $app }}
+  {{- $.AddPage (dict
+      "kind" "section"
+      "path" $slug
+      "title" $app.name
+      "dates" (dict "date" $date "lastmod" $date)
+      "content" (dict "mediaType" "text/markdown" "value" (printf "%s\n\n%s\n" $app.summary.en $app.summary.de))
+      "params" (dict
+        "description" (printf "%s for %s." $app.name $app.platforms.en)
+        "summary" $app.summary.en
+        "canonicalURL" (printf "%sapps/%s/" site.BaseURL $slug))
+  ) }}
+  {{- $.AddPage (dict
+      "path" (printf "%s/support" $slug)
+      "title" (printf "%s: Support" $app.name)
+      "summary" "Help, questions and answers, contact. Hilfe, Fragen und Antworten, Kontakt."
+      "weight" 1
+      "dates" (dict "date" $date "lastmod" $date)
+      "content" (dict "mediaType" "text/markdown" "value" (partial "apps/support.md" $ctx))
+      "params" (dict
+        "description" (printf "Help and contact for %s (Hilfe und Kontakt)." $app.name)
+        "ShowToc" true "ShowReadingTime" false "hideMeta" true
+        "canonicalURL" (printf "%sapps/%s/support/" site.BaseURL $slug))
+  ) }}
+  {{- $.AddPage (dict
+      "path" (printf "%s/privacy" $slug)
+      "title" (printf "%s: Privacy Policy" $app.name)
+      "summary" "What data the app processes and what your rights are. Welche Daten die App verarbeitet und welche Rechte du hast."
+      "weight" 2
+      "dates" (dict "date" $date "lastmod" $date)
+      "content" (dict "mediaType" "text/markdown" "value" (partial "apps/privacy.md" $ctx))
+      "params" (dict
+        "description" (printf "Privacy policy for %s (Datenschutzerklärung)." $app.name)
+        "ShowToc" true "ShowReadingTime" false "hideMeta" true
+        "canonicalURL" (printf "%sapps/%s/privacy/" site.BaseURL $slug))
+  ) }}
+{{- end }}

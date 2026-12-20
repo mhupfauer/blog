@@ -1,0 +1,70 @@
+# One file per app in data/apps/. content/apps/_content.gotmpl turns each into
+# /apps/<file name>/ (support) and /apps/<file name>/privacy/ (privacy policy), in English and German.
+# Every text field has an `en` and a `de` version.
+
+name: Driftholm
+updated: "2026-12-20"
+platforms: { en: "iPhone and iPad", de: "iPhone und iPad" }
+appStore: ""  # the App Store link, once the app is live
+summary:
+  en: "An original strategy board game: gather resources on floating sky islands, trade with rival guilds and build your way to renown. Solo against bots, pass-and-play, or online through Game Center."
+  de: "Ein eigenständiges Strategie-Brettspiel: Sammle Rohstoffe auf schwebenden Himmelsinseln, handle mit rivalisierenden Gilden und baue dich zum Ruhm. Solo gegen Bots, mit Gerät weitergeben oder online über Game Center."
+
+# Privacy. Leave a section out when the app doesn't use it.
+onDevice:
+  en: "Your games in progress, settings, statistics, daily streaks and campaign progress are stored on your device only. Driftholm has no accounts and no servers of its own, and it shows no ads."
+  de: "Laufende Partien, Einstellungen, Statistiken, Tagesserien und der Kampagnenfortschritt werden nur auf deinem Gerät gespeichert. Driftholm hat keine Konten und keine eigenen Server und zeigt keine Werbung."
+gameCenter: true   # Game Center: sign-in, friends, online play, achievements, leaderboards
+purchases: true    # In-app purchases through Apple
+processors:
+  - name: "Anthropic PBC"
+    country: { en: "USA", de: "USA" }
+    privacyUrl: "https://www.anthropic.com/legal/privacy"
+    purpose:
+      en: "Table talk: the rival guilds' chat lines, their reactions to big moments and their trade offers in chat are written by Claude, an AI model made by Anthropic."
+      de: "Tischgespräch: Die Chatzeilen der rivalisierenden Gilden, ihre Reaktionen auf große Momente und ihre Handelsangebote im Chat schreibt Claude, ein KI-Modell von Anthropic."
+    data:
+      en: "The current game situation (board, scores, card counts and the guild names shown at the table), the recent chat at the table and the messages you type there. To prove that requests come from a genuine copy of the app, Apple's App Attest service creates a key on your device, and its attestation goes along with the requests. Like any internet connection, the request also carries your device's IP address."
+      de: "Die aktuelle Spielsituation (Spielbrett, Punktestände, Kartenzahlen und die Gildennamen am Tisch), der letzte Chatverlauf am Tisch und die Nachrichten, die du dort schreibst. Damit Anthropic erkennt, dass eine Anfrage von einer echten Kopie der App kommt, erzeugt Apples Dienst App Attest auf deinem Gerät einen Schlüssel, dessen Bestätigung mitgeschickt wird. Wie bei jeder Internetverbindung wird dabei auch die IP-Adresse deines Geräts übertragen."
+    when:
+      en: "Only after you turn table talk on: the app asks once, the first time it would be used, and you can switch it off at any time in Settings under Claude. Nothing is sent while it is off, and never during online games or the lessons."
+      de: "Erst nachdem du das Tischgespräch eingeschaltet hast: Die App fragt einmal, wenn es zum ersten Mal gebraucht würde, und du kannst es jederzeit in den Einstellungen unter Claude ausschalten. Solange es aus ist, wird nichts gesendet, und nie in Online-Partien oder in den Lektionen."
+    basis:
+      en: "Your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time with the switch in Settings."
+      de: "Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du jederzeit mit dem Schalter in den Einstellungen widerrufen kannst."
+    retention:
+      en: "Driftholm itself keeps nothing of this beyond the chat shown in the current game. Anthropic processes the requests on our behalf under its commercial terms and data processing addendum; it does not use them to train its models and deletes them after a limited retention period. Data goes to the USA under the EU Standard Contractual Clauses in Anthropic's data processing terms."
+      de: "Driftholm selbst speichert davon nichts außer dem Chat, der in der laufenden Partie angezeigt wird. Anthropic verarbeitet die Anfragen in unserem Auftrag nach seinen kommerziellen Bedingungen und seinem Auftragsverarbeitungsvertrag; es verwendet sie nicht zum Training seiner Modelle und löscht sie nach einer begrenzten Aufbewahrungsfrist. Die Übermittlung in die USA erfolgt auf Grundlage der EU-Standardvertragsklauseln in Anthropics Datenverarbeitungsbedingungen."
+
+# Support: questions and answers shown on /apps/<name>/.
+faq:
+  - q:
+      en: "How do I restore a purchase on a new device?"
+      de: "Wie stelle ich einen Kauf auf einem neuen Gerät wieder her?"
+    a:
+      en: "Open Settings in the game and tap Restore Purchases under Purchases. Use the same Apple Account you bought with."
+      de: "Öffne im Spiel die Einstellungen und tippe unter Käufe auf „Käufe wiederherstellen“. Verwende dasselbe Apple-Konto wie beim Kauf."
+  - q:
+      en: "What do the purchases include?"
+      de: "Was enthalten die Käufe?"
+    a:
+      en: "Everything in Driftholm can be played for free. No Cooldown lifts the free limits for good: no hour's rest between games, more than one game at a time, any renown target, and no bot taking over your seat after 8 rounds of an online quick match. The Guild Workshop lets you paint your guild in any colour and pick new looks for your bridges, outposts and spires, which the other players at an online table see too. Both are one-time purchases."
+      de: "Alles in Driftholm lässt sich kostenlos spielen. „Keine Wartezeit“ hebt die Grenzen des Gratisspiels dauerhaft auf: keine Stunde Pause zwischen Partien, mehrere Partien gleichzeitig, jedes Ruhm-Ziel, und in einem schnellen Online-Spiel übernimmt nach 8 Runden kein Bot deinen Platz. Mit der Gildenwerkstatt gibst du deiner Gilde jede beliebige Farbe und wählst neue Looks für Brücken, Außenposten und Türme, die auch die anderen am Online-Tisch sehen. Beides sind Einmalkäufe."
+  - q:
+      en: "Why don't the rivals talk?"
+      de: "Warum reden die Rivalen nicht?"
+    a:
+      en: "Table talk needs your permission and an internet connection. Turn it on in Settings under Claude. It is not used in online games or in the lessons."
+      de: "Das Tischgespräch braucht deine Erlaubnis und eine Internetverbindung. Schalte es in den Einstellungen unter Claude ein. In Online-Partien und in den Lektionen wird es nicht genutzt."
+  - q:
+      en: "Online play doesn't find anyone or invites don't arrive."
+      de: "Online wird niemand gefunden oder Einladungen kommen nicht an."
+    a:
+      en: "Check that you are signed in to Game Center in the iOS Settings app, that Screen Time allows multiplayer games, and that everyone has the latest version of Driftholm. A quick match needs other players searching at the same time; a private table with friends always works."
+      de: "Prüfe, ob du in der iOS-App „Einstellungen“ bei Game Center angemeldet bist, ob die Bildschirmzeit Mehrspielerspiele erlaubt und ob alle die neueste Version von Driftholm haben. Ein schnelles Spiel braucht andere, die zur selben Zeit suchen; ein privater Tisch mit Freunden klappt immer."
+  - q:
+      en: "How do I delete my data?"
+      de: "Wie lösche ich meine Daten?"
+    a:
+      en: "Delete the app: everything Driftholm stores lives on your device. Your Game Center profile, achievements and scores belong to your Apple Account and are managed in the Settings app under Game Center."
+      de: "Lösche die App: Alles, was Driftholm speichert, liegt auf deinem Gerät. Dein Game-Center-Profil, deine Erfolge und Bestenlisten gehören zu deinem Apple-Konto und werden in der App „Einstellungen“ unter Game Center verwaltet."

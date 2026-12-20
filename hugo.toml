@@ -99,3 +99,10 @@ summaryLength = 40
   name = "Imprint"
   url = "/imprint/"
   weight = 30
+
+# The person responsible for the apps under /apps/ (privacy policies and support pages).
+[params.apps]
+  owner = "Markus Hupfauer"
+  address = "Am Plattenberg 2, 86551 Aichach, Germany"
+  addressDe = "Am Plattenberg 2, 86551 Aichach"
+  email = "markus@hupfauer.one"
