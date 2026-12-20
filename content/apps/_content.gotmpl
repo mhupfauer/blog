@@ -1,5 +1,5 @@
 {{- /* For each file in data/apps/: /apps/<name>/ (overview), /apps/<name>/support/ and
-       /apps/<name>/privacy/, all in English and German. */ -}}
+       /apps/<name>/privacy/, all in English and German; /<name>/... redirects there. */ -}}
 {{- range $slug, $app := site.Data.apps }}
   {{- $date := time.AsTime $app.updated }}
   {{- $ctx := dict "slug" $slug "app" $app }}
@@ -7,6 +7,7 @@
       "kind" "section"
       "path" $slug
       "title" $app.name
+      "aliases" (slice (printf "/%s/" $slug))
       "dates" (dict "date" $date "lastmod" $date)
       "content" (dict "mediaType" "text/markdown" "value" (printf "%s\n\n%s\n" $app.summary.en $app.summary.de))
       "params" (dict
@@ -17,6 +18,7 @@
   {{- $.AddPage (dict
       "path" (printf "%s/support" $slug)
       "title" (printf "%s: Support" $app.name)
+      "aliases" (slice (printf "/%s/support/" $slug))
       "summary" "Help, questions and answers, contact. Hilfe, Fragen und Antworten, Kontakt."
       "weight" 1
       "dates" (dict "date" $date "lastmod" $date)
@@ -29,6 +31,7 @@
   {{- $.AddPage (dict
       "path" (printf "%s/privacy" $slug)
       "title" (printf "%s: Privacy Policy" $app.name)
+      "aliases" (slice (printf "/%s/privacy/" $slug))
       "summary" "What data the app processes and what your rights are. Welche Daten die App verarbeitet und welche Rechte du hast."
       "weight" 2
       "dates" (dict "date" $date "lastmod" $date)
