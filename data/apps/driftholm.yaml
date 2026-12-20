@@ -12,8 +12,8 @@ summary:
 
 # Privacy. Leave a section out when the app doesn't use it.
 onDevice:
-  en: "Your games in progress, settings, statistics, daily streaks and campaign progress are stored on your device only. Driftholm has no accounts and no servers of its own, and it shows no ads."
-  de: "Laufende Partien, Einstellungen, Statistiken, Tagesserien und der Kampagnenfortschritt werden nur auf deinem Gerät gespeichert. Driftholm hat keine Konten und keine eigenen Server und zeigt keine Werbung."
+  en: "Your games in progress, settings, statistics, daily streaks, campaign progress and your guild's name and look from the Guild Workshop are stored on your device only. The players at your online tables see your guild's name and look. Driftholm has no accounts and no servers of its own, and it shows no ads."
+  de: "Laufende Partien, Einstellungen, Statistiken, Tagesserien, der Kampagnenfortschritt sowie Name und Aussehen deiner Gilde aus der Gildenwerkstatt werden nur auf deinem Gerät gespeichert. Die Mitspieler an deinen Online-Tischen sehen Namen und Aussehen deiner Gilde. Driftholm hat keine Konten und keine eigenen Server und zeigt keine Werbung."
 gameCenter: true   # Game Center: sign-in, friends, online play, achievements, leaderboards
 purchases: true    # In-app purchases through Apple
 processors:
@@ -35,6 +35,24 @@ processors:
     retention:
       en: "Driftholm itself keeps nothing of this beyond the chat shown in the current game. Anthropic processes the requests on our behalf under its commercial terms and data processing addendum; it does not use them to train its models and deletes them after a limited retention period. Data goes to the USA under the EU Standard Contractual Clauses in Anthropic's data processing terms."
       de: "Driftholm selbst speichert davon nichts außer dem Chat, der in der laufenden Partie angezeigt wird. Anthropic verarbeitet die Anfragen in unserem Auftrag nach seinen kommerziellen Bedingungen und seinem Auftragsverarbeitungsvertrag; es verwendet sie nicht zum Training seiner Modelle und löscht sie nach einer begrenzten Aufbewahrungsfrist. Die Übermittlung in die USA erfolgt auf Grundlage der EU-Standardvertragsklauseln in Anthropics Datenverarbeitungsbedingungen."
+  - name: "Anthropic PBC"
+    country: { en: "USA", de: "USA" }
+    privacyUrl: "https://www.anthropic.com/legal/privacy"
+    purpose:
+      en: "Guild name check: before a guild name you chose in the Guild Workshop is used, Claude, an AI model made by Anthropic, checks that it is fit to show to other players."
+      de: "Prüfung des Gildennamens: Bevor ein Gildenname, den du in der Gildenwerkstatt gewählt hast, verwendet wird, prüft Claude, ein KI-Modell von Anthropic, ob er sich für andere Spieler eignet."
+    data:
+      en: "Only the name you typed, the App Attest attestation described above, and, as with any internet connection, your device's IP address."
+      de: "Nur der Name, den du eingegeben hast, die oben beschriebene Bestätigung von App Attest und, wie bei jeder Internetverbindung, die IP-Adresse deines Geräts."
+    when:
+      en: "Only when you tap “Check and save” in the Guild Workshop, at most once a minute. This does not depend on the table talk switch."
+      de: "Nur wenn du in der Gildenwerkstatt auf „Prüfen und speichern“ tippst, höchstens einmal pro Minute. Das hängt nicht vom Schalter für das Tischgespräch ab."
+    basis:
+      en: "Providing the feature you asked for (Art. 6(1)(b) GDPR), and our legitimate interest in keeping names that other players see free of abuse (Art. 6(1)(f) GDPR)."
+      de: "Die Bereitstellung der Funktion, die du angefordert hast (Art. 6 Abs. 1 lit. b DSGVO), und unser berechtigtes Interesse daran, dass Namen, die andere Spieler sehen, frei von Beleidigungen bleiben (Art. 6 Abs. 1 lit. f DSGVO)."
+    retention:
+      en: "Driftholm keeps the name and the result of the check on your device. Anthropic processes the request on our behalf on the same terms as table talk above."
+      de: "Driftholm speichert den Namen und das Ergebnis der Prüfung auf deinem Gerät. Anthropic verarbeitet die Anfrage in unserem Auftrag zu denselben Bedingungen wie beim Tischgespräch oben."
 
 # Support: questions and answers shown on /apps/<name>/.
 faq:
@@ -48,8 +66,8 @@ faq:
       en: "What do the purchases include?"
       de: "Was enthalten die Käufe?"
     a:
-      en: "Everything in Driftholm can be played for free. No Cooldown lifts the free limits for good: no hour's rest between games, more than one game at a time, any renown target, and no bot taking over your seat after 8 rounds of an online quick match. The Guild Workshop lets you paint your guild in any colour and pick new looks for your bridges, outposts and spires, which the other players at an online table see too. Both are one-time purchases."
-      de: "Alles in Driftholm lässt sich kostenlos spielen. „Keine Wartezeit“ hebt die Grenzen des Gratisspiels dauerhaft auf: keine Stunde Pause zwischen Partien, mehrere Partien gleichzeitig, jedes Ruhm-Ziel, und in einem schnellen Online-Spiel übernimmt nach 8 Runden kein Bot deinen Platz. Mit der Gildenwerkstatt gibst du deiner Gilde jede beliebige Farbe und wählst neue Looks für Brücken, Außenposten und Türme, die auch die anderen am Online-Tisch sehen. Beides sind Einmalkäufe."
+      en: "Everything in Driftholm can be played for free. No Cooldown lifts the free limits for good: no hour's rest between games, more than one game at a time, any renown target, and no bot taking over your seat after 8 rounds of an online quick match. The Guild Workshop lets you name your guild, paint it in any colour and pick new looks for your bridges, outposts and spires, which the other players at an online table see too. Both are one-time purchases."
+      de: "Alles in Driftholm lässt sich kostenlos spielen. „Keine Wartezeit“ hebt die Grenzen des Gratisspiels dauerhaft auf: keine Stunde Pause zwischen Partien, mehrere Partien gleichzeitig, jedes Ruhm-Ziel, und in einem schnellen Online-Spiel übernimmt nach 8 Runden kein Bot deinen Platz. Mit der Gildenwerkstatt gibst du deiner Gilde einen Namen und jede beliebige Farbe und wählst neue Looks für Brücken, Außenposten und Türme, die auch die anderen am Online-Tisch sehen. Beides sind Einmalkäufe."
   - q:
       en: "Why don't the rivals answer when I write to them?"
       de: "Warum antworten die Rivalen nicht, wenn ich ihnen schreibe?"
