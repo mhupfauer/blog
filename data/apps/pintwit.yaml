@@ -1,0 +1,95 @@
+# See driftholm.yaml for the fields. Pintwit also uses `gameCenterText` (replaces the default Game Center
+# paragraph) and `notes` (extra privacy sections, here Apple Music).
+
+name: Pintwit
+updated: 2026-12-20
+platforms: { en: "iPhone and iPad", de: "iPhone und iPad" }
+appStore: ""  # the App Store link, once the app is live
+summary:
+  en: "A pub quiz night for your living room or your local: the host shows the questions on the TV, everyone answers on their phone. Multiple choice, put-in-order, estimates, sketch-and-vote and song questions, with jokers and a silly game break in between. Hosts can also create their own quiz with Claude."
+  de: "Ein Kneipenquiz-Abend fürs Wohnzimmer oder die Stammkneipe: Der Gastgeber zeigt die Fragen auf dem Fernseher, alle antworten auf dem Handy. Mit Auswahlfragen, Reihenfolgen, Schätzfragen, Zeichnen-und-Abstimmen und Liedfragen, dazu Joker und eine alberne Spielpause zwischendurch. Gastgeber können mit Claude auch ihr eigenes Quiz erstellen."
+
+# Privacy. Leave a section out when the app doesn't use it.
+onDevice:
+  en: "Your settings, the player name you choose, the record of the quiz nights you bought, and the quizzes you create in the Quiz Studio, together with their chat, are stored on your device only. The record of bought nights is kept in your Keychain; if you use iCloud Keychain, Apple syncs it to your other devices so your nights move with you. During a quiz night, the players' names, answers, drawings and scores are held on the host's device and are gone when the night ends. Pintwit has no accounts and no servers of its own, and it shows no ads."
+  de: "Deine Einstellungen, der Spielername, den du wählst, die Aufzeichnung deiner gekauften Quizabende und die Quizze, die du im Quiz-Studio erstellst, samt ihrem Chat, werden nur auf deinem Gerät gespeichert. Die gekauften Abende stehen in deinem Schlüsselbund; wenn du den iCloud-Schlüsselbund nutzt, gleicht Apple sie mit deinen anderen Geräten ab, damit deine Abende mitkommen. Während eines Quizabends liegen Namen, Antworten, Zeichnungen und Punkte der Spieler auf dem Gerät des Gastgebers und sind weg, wenn der Abend endet. Pintwit hat keine Konten und keine eigenen Server und zeigt keine Werbung."
+gameCenter: true   # Game Center: joining a quiz night and carrying answers between the devices
+gameCenterText:
+  en: "Players join a quiz night through Apple's Game Center: with the party code or QR code on the big screen, or with an invite. When you are signed in, Game Center gives the app your nickname and player ID and connects your device with the host's. Over that connection your name, answers, drawings and jokers go to the host's device, which sends back the questions and results. Everyone in the room sees the names, drawings and scores on the big screen; the other players' phones get names, never player IDs. Apple runs Game Center under its own [privacy policy](https://www.apple.com/legal/privacy/). The app uses this data only for the night being played; no server of mine stores it."
+  de: "Spieler treten einem Quizabend über Apples Game Center bei: mit dem Party-Code oder QR-Code auf dem großen Bildschirm oder mit einer Einladung. Wenn du angemeldet bist, übergibt Game Center der App deinen Spitznamen und deine Spieler-ID und verbindet dein Gerät mit dem des Gastgebers. Über diese Verbindung gehen dein Name, deine Antworten, Zeichnungen und Joker an das Gerät des Gastgebers, das die Fragen und Ergebnisse zurückschickt. Alle im Raum sehen die Namen, Zeichnungen und Punkte auf dem großen Bildschirm; die Handys der anderen Spieler bekommen Namen, nie Spieler-IDs. Apple betreibt Game Center nach seiner eigenen [Datenschutzrichtlinie](https://www.apple.com/de/legal/privacy/). Die App nutzt diese Daten nur für den laufenden Abend; kein Server von mir speichert sie."
+purchases: true    # In-app purchases through Apple
+notes:
+  - title: { en: "Apple Music", de: "Apple Music" }
+    text:
+      en: "Apple Music is optional. If the host connects it, the app asks for permission to use Apple Music, checks whether the host's Apple Account has a subscription, looks up the quiz's songs (and, for the Hint joker, other songs by the same artists) in the Apple Music catalogue and plays them through Apple Music. Apple handles this under its own [privacy policy](https://www.apple.com/legal/privacy/); the songs played can show up in the host's Apple Music listening history like any other music. Nothing about anyone's listening is sent to me."
+      de: "Apple Music ist freiwillig. Wenn der Gastgeber es verbindet, fragt die App um Erlaubnis, Apple Music zu nutzen, prüft, ob das Apple-Konto des Gastgebers ein Abo hat, sucht die Lieder des Quiz (und für den Tipp-Joker weitere Lieder derselben Interpreten) im Apple-Music-Katalog und spielt sie über Apple Music ab. Apple verarbeitet das nach seiner eigenen [Datenschutzrichtlinie](https://www.apple.com/de/legal/privacy/); die gespielten Lieder können wie jede andere Musik im Apple-Music-Verlauf des Gastgebers auftauchen. Über das Hörverhalten erfahre ich nichts."
+processors:
+  - name: "Anthropic PBC"
+    country: { en: "USA", de: "USA" }
+    privacyUrl: "https://www.anthropic.com/legal/privacy"
+    purpose:
+      en: "Quiz Studio: when you create your own quiz, you plan it in a chat with Claude, an AI model made by Anthropic, which can search the web for facts, and Claude then writes the quiz's questions."
+      de: "Quiz-Studio: Wenn du dein eigenes Quiz erstellst, planst du es im Chat mit Claude, einem KI-Modell von Anthropic, das für Fakten im Web suchen kann; danach schreibt Claude die Fragen des Quiz."
+    data:
+      en: "The messages you type in the Quiz Studio, the chat so far, the quiz being built (its questions, answers and settings) and the quiz's language. Claude's web searches are run by Anthropic, with search terms Claude writes from your chat. To prove that requests come from a genuine copy of the app, Apple's App Attest service creates a key on your device, and its attestation goes along with the requests. Like any internet connection, the request also carries your device's IP address. Nothing from quiz nights, such as players' names or answers, is ever sent."
+      de: "Die Nachrichten, die du im Quiz-Studio schreibst, der bisherige Chat, das entstehende Quiz (Fragen, Antworten und Einstellungen) und die Sprache des Quiz. Claudes Websuchen führt Anthropic aus, mit Suchbegriffen, die Claude aus deinem Chat bildet. Damit Anthropic erkennt, dass eine Anfrage von einer echten Kopie der App kommt, erzeugt Apples Dienst App Attest auf deinem Gerät einen Schlüssel, dessen Bestätigung mitgeschickt wird. Wie bei jeder Internetverbindung wird dabei auch die IP-Adresse deines Geräts übertragen. Nichts von Quizabenden, etwa Namen oder Antworten der Spieler, wird je gesendet."
+    when:
+      en: "Only after you agree on the Quiz Studio's consent card, and only when you send a message or build a quiz. You can withdraw your consent at any time with “Turn off Claude” in the Quiz Studio; nothing is sent while it is off."
+      de: "Erst nachdem du auf der Einwilligungskarte des Quiz-Studios zugestimmt hast, und nur, wenn du eine Nachricht sendest oder ein Quiz erstellen lässt. Du kannst deine Einwilligung jederzeit mit „Claude ausschalten“ im Quiz-Studio widerrufen; solange es aus ist, wird nichts gesendet."
+    basis:
+      en: "Your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time in the Quiz Studio."
+      de: "Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du jederzeit im Quiz-Studio widerrufen kannst."
+    retention:
+      en: "Pintwit keeps the chat and the quiz on your device until you delete them in the Quiz Studio. Anthropic processes the requests on our behalf under its commercial terms and data processing addendum; it does not use them to train its models and deletes them after a limited retention period. Data goes to the USA under the EU Standard Contractual Clauses in Anthropic's data processing terms."
+      de: "Pintwit speichert den Chat und das Quiz auf deinem Gerät, bis du sie im Quiz-Studio löschst. Anthropic verarbeitet die Anfragen in unserem Auftrag nach seinen kommerziellen Bedingungen und seinem Auftragsverarbeitungsvertrag; es verwendet sie nicht zum Training seiner Modelle und löscht sie nach einer begrenzten Aufbewahrungsfrist. Die Übermittlung in die USA erfolgt auf Grundlage der EU-Standardvertragsklauseln in Anthropics Datenverarbeitungsbedingungen."
+
+# Support: questions and answers shown on /apps/<name>/.
+faq:
+  - q:
+      en: "How do players join a quiz night?"
+      de: "Wie treten Spieler einem Quizabend bei?"
+    a:
+      en: "Everyone needs Pintwit and a Game Center sign-in (iOS Settings, Game Center). The host starts the night; players choose to join and enter the party code shown on the big screen, scan its QR code, or accept the host's invite. How many can join depends on the quiz: the free Winter Sampler takes up to 4 players, bought nights up to 6, 8, 10 or 15. Fifteen is the most Game Center allows, because a match is capped at 16 devices including the host."
+      de: "Alle brauchen Pintwit und eine Game-Center-Anmeldung (iOS-Einstellungen, Game Center). Der Gastgeber startet den Abend; die Spieler wählen „Beitreten“ und geben den Party-Code vom großen Bildschirm ein, scannen den QR-Code oder nehmen die Einladung des Gastgebers an. Wie viele mitspielen können, hängt vom Quiz ab: Der kostenlose Winter-Sampler nimmt bis zu 4 Spieler, gekaufte Abende bis zu 6, 8, 10 oder 15. Mehr als 15 erlaubt Game Center nicht, weil ein Spiel auf 16 Geräte begrenzt ist, den Gastgeber eingerechnet."
+  - q:
+      en: "How do I show the quiz on the TV?"
+      de: "Wie bringe ich das Quiz auf den Fernseher?"
+    a:
+      en: "Connect the host's iPad or iPhone to the TV with AirPlay (an Apple TV or an AirPlay-capable TV) or with an HDMI adapter. The TV then shows the big screen with the questions, the timer and the scores, while the host's device keeps the presenter view with the answers, notes and controls."
+      de: "Verbinde das iPad oder iPhone des Gastgebers per AirPlay (Apple TV oder ein AirPlay-fähiger Fernseher) oder mit einem HDMI-Adapter mit dem Fernseher. Der Fernseher zeigt dann den großen Bildschirm mit Fragen, Zeit und Punkten, während das Gerät des Gastgebers die Moderatorenansicht mit Antworten, Notizen und Steuerung behält."
+  - q:
+      en: "What do the purchases include?"
+      de: "Was enthalten die Käufe?"
+    a:
+      en: "The Winter Sampler is free. A quiz pack such as the Christmas Quiz is bought in nights: one purchase gives 3 quiz nights for up to 10 or up to 15 players. A night counts when the quiz starts and lasts 12 hours, so starting again within that time is free. Creating your own quiz in the Quiz Studio includes one night for 6 players; further nights of your own quizzes can be bought for 6, 8 or 15 players. If you need more chat in the Quiz Studio, you can add 3 more messages, or 15 more messages and one more build, to the quiz you are working on."
+      de: "Der Winter-Sampler ist kostenlos. Ein Quizpaket wie das Weihnachtsquiz kauft man in Abenden: Ein Kauf bringt 3 Quizabende für bis zu 10 oder bis zu 15 Spieler. Ein Abend zählt, wenn das Quiz startet, und gilt 12 Stunden; ein Neustart in dieser Zeit ist kostenlos. Ein eigenes Quiz im Quiz-Studio zu erstellen enthält einen Abend für 6 Spieler; weitere Abende mit eigenen Quizzen gibt es für 6, 8 oder 15 Spieler. Wenn du im Quiz-Studio mehr Chat brauchst, kannst du dem Quiz, an dem du arbeitest, 3 weitere Nachrichten oder 15 weitere Nachrichten und eine weitere Erstellung hinzufügen."
+  - q:
+      en: "Do my bought nights come with me to a new device?"
+      de: "Kommen meine gekauften Abende auf ein neues Gerät mit?"
+    a:
+      en: "Yes, if you use iCloud Keychain: your bought nights are kept there and appear on your other devices signed in to the same Apple Account. Nights already used don't come back. Quizzes you created in the Quiz Studio stay on the device you made them on (and in its backup)."
+      de: "Ja, wenn du den iCloud-Schlüsselbund nutzt: Deine gekauften Abende liegen dort und erscheinen auf deinen anderen Geräten mit demselben Apple-Konto. Schon gespielte Abende kommen nicht zurück. Quizze aus dem Quiz-Studio bleiben auf dem Gerät, auf dem du sie erstellt hast (und in dessen Backup)."
+  - q:
+      en: "Why are some questions skipped?"
+      de: "Warum werden manche Fragen übersprungen?"
+    a:
+      en: "Song questions play music through Apple Music, so they need an Apple Music subscription on the host's device. Without one, or if the host leaves Apple Music off, those questions are left out and the quiz is a little shorter. The quizzes that come with Pintwit keep enough questions without songs for a full night."
+      de: "Liedfragen spielen Musik über Apple Music und brauchen deshalb ein Apple-Music-Abo auf dem Gerät des Gastgebers. Ohne Abo, oder wenn der Gastgeber Apple Music ausgeschaltet lässt, fallen diese Fragen weg und das Quiz wird etwas kürzer. Die Quizze, die mit Pintwit kommen, behalten genug Fragen ohne Lieder für einen ganzen Abend."
+  - q:
+      en: "Why can't I send more messages in the Quiz Studio?"
+      de: "Warum kann ich im Quiz-Studio keine Nachrichten mehr senden?"
+    a:
+      en: "Each quiz you create includes a set amount of chat with Claude: a number of messages, quiz builds and web searches. A message you stop before Claude has finished counts too. When it's used up, you can add more messages to that quiz, or edit its questions yourself at any time. The Quiz Studio also needs an internet connection and your consent; if you turned Claude off, turn it on again in the Quiz Studio."
+      de: "Jedes Quiz, das du erstellst, enthält eine feste Menge Chat mit Claude: eine Anzahl Nachrichten, Erstellungen und Websuchen. Auch eine Nachricht, die du abbrichst, bevor Claude fertig ist, zählt mit. Ist alles aufgebraucht, kannst du für dieses Quiz weitere Nachrichten dazukaufen oder die Fragen jederzeit selbst bearbeiten. Das Quiz-Studio braucht außerdem eine Internetverbindung und deine Einwilligung; wenn du Claude ausgeschaltet hast, schalte es im Quiz-Studio wieder ein."
+  - q:
+      en: "What are jokers and game breaks?"
+      de: "Was sind Joker und Spielpausen?"
+    a:
+      en: "Jokers are power-ups on the players' phones, such as 50:50, a hint or double points, which players start with and win on streaks. The host can also allow cheeky ones that hit other players. A game break is a short mini-game everyone plays on their phone between questions, for extra points. The host chooses all of this in the night's settings before starting."
+      de: "Joker sind Extras auf den Handys der Spieler, etwa 50:50, ein Tipp oder doppelte Punkte, mit denen man startet und die man bei Serien gewinnt. Der Gastgeber kann auch freche Joker erlauben, die andere Spieler treffen. Eine Spielpause ist ein kurzes Minispiel, das alle zwischen den Fragen auf dem Handy spielen, für Extrapunkte. All das legt der Gastgeber vor dem Start in den Einstellungen des Abends fest."
+  - q:
+      en: "How do I delete my data?"
+      de: "Wie lösche ich meine Daten?"
+    a:
+      en: "Delete your own quizzes in the Quiz Studio, or delete the app: everything Pintwit stores lives on your device. The one exception is the record of your bought nights, which stays in your Keychain so a purchase isn't lost; it holds only which nights were bought and used, nothing about you. Your Game Center profile belongs to your Apple Account and is managed in the Settings app under Game Center."
+      de: "Lösche deine eigenen Quizze im Quiz-Studio oder lösche die App: Alles, was Pintwit speichert, liegt auf deinem Gerät. Die einzige Ausnahme ist die Aufzeichnung deiner gekauften Abende, die im Schlüsselbund bleibt, damit kein Kauf verloren geht; sie enthält nur, welche Abende gekauft und gespielt wurden, nichts über dich. Dein Game-Center-Profil gehört zu deinem Apple-Konto und wird in der App „Einstellungen“ unter Game Center verwaltet."
