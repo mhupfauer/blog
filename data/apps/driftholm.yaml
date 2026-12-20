@@ -3,7 +3,7 @@
 # Every text field has an `en` and a `de` version.
 
 name: Driftholm
-updated: "2026-12-20"
+updated: 2026-12-20
 platforms: { en: "iPhone and iPad", de: "iPhone und iPad" }
 appStore: ""  # the App Store link, once the app is live
 summary:
@@ -21,14 +21,14 @@ processors:
     country: { en: "USA", de: "USA" }
     privacyUrl: "https://www.anthropic.com/legal/privacy"
     purpose:
-      en: "Table talk: the rival guilds' chat lines, their reactions to big moments and their trade offers in chat are written by Claude, an AI model made by Anthropic."
-      de: "Tischgespräch: Die Chatzeilen der rivalisierenden Gilden, ihre Reaktionen auf große Momente und ihre Handelsangebote im Chat schreibt Claude, ein KI-Modell von Anthropic."
+      en: "Table talk: when you write to the rival guilds or ask the Oracle, the answers are written by Claude, an AI model made by Anthropic. The rivals' own call-outs are written in advance and come with the app."
+      de: "Tischgespräch: Wenn du den rivalisierenden Gilden schreibst oder das Orakel fragst, schreibt Claude, ein KI-Modell von Anthropic, die Antworten. Die Zwischenrufe der Rivalen sind vorab geschrieben und kommen mit der App."
     data:
       en: "The current game situation (board, scores, card counts and the guild names shown at the table), the recent chat at the table and the messages you type there. To prove that requests come from a genuine copy of the app, Apple's App Attest service creates a key on your device, and its attestation goes along with the requests. Like any internet connection, the request also carries your device's IP address."
       de: "Die aktuelle Spielsituation (Spielbrett, Punktestände, Kartenzahlen und die Gildennamen am Tisch), der letzte Chatverlauf am Tisch und die Nachrichten, die du dort schreibst. Damit Anthropic erkennt, dass eine Anfrage von einer echten Kopie der App kommt, erzeugt Apples Dienst App Attest auf deinem Gerät einen Schlüssel, dessen Bestätigung mitgeschickt wird. Wie bei jeder Internetverbindung wird dabei auch die IP-Adresse deines Geräts übertragen."
     when:
-      en: "Only after you turn table talk on: the app asks once, the first time it would be used, and you can switch it off at any time in Settings under Claude. Nothing is sent while it is off, and never during online games or the lessons."
-      de: "Erst nachdem du das Tischgespräch eingeschaltet hast: Die App fragt einmal, wenn es zum ersten Mal gebraucht würde, und du kannst es jederzeit in den Einstellungen unter Claude ausschalten. Solange es aus ist, wird nichts gesendet, und nie in Online-Partien oder in den Lektionen."
+      en: "Only after you agree: the app asks the first time you write to the rivals or ask the Oracle, and you can switch it off at any time in Settings under Claude. Nothing is sent while it is off, and never during online games or the lessons."
+      de: "Erst nachdem du zugestimmt hast: Die App fragt, wenn du den Rivalen zum ersten Mal schreibst oder das Orakel fragst, und du kannst es jederzeit in den Einstellungen unter Claude ausschalten. Solange es aus ist, wird nichts gesendet, und nie in Online-Partien oder in den Lektionen."
     basis:
       en: "Your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time with the switch in Settings."
       de: "Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du jederzeit mit dem Schalter in den Einstellungen widerrufen kannst."
@@ -51,17 +51,17 @@ faq:
       en: "Everything in Driftholm can be played for free. No Cooldown lifts the free limits for good: no hour's rest between games, more than one game at a time, any renown target, and no bot taking over your seat after 8 rounds of an online quick match. The Guild Workshop lets you paint your guild in any colour and pick new looks for your bridges, outposts and spires, which the other players at an online table see too. Both are one-time purchases."
       de: "Alles in Driftholm lässt sich kostenlos spielen. „Keine Wartezeit“ hebt die Grenzen des Gratisspiels dauerhaft auf: keine Stunde Pause zwischen Partien, mehrere Partien gleichzeitig, jedes Ruhm-Ziel, und in einem schnellen Online-Spiel übernimmt nach 8 Runden kein Bot deinen Platz. Mit der Gildenwerkstatt gibst du deiner Gilde jede beliebige Farbe und wählst neue Looks für Brücken, Außenposten und Türme, die auch die anderen am Online-Tisch sehen. Beides sind Einmalkäufe."
   - q:
-      en: "Why don't the rivals talk?"
-      de: "Warum reden die Rivalen nicht?"
+      en: "Why don't the rivals answer when I write to them?"
+      de: "Warum antworten die Rivalen nicht, wenn ich ihnen schreibe?"
     a:
-      en: "Table talk needs your permission and an internet connection. Turn it on in Settings under Claude. It is not used in online games or in the lessons."
-      de: "Das Tischgespräch braucht deine Erlaubnis und eine Internetverbindung. Schalte es in den Einstellungen unter Claude ein. In Online-Partien und in den Lektionen wird es nicht genutzt."
+      en: "The rivals' call-outs work without the internet, but their answers to what you write come from Claude, which needs your permission and an internet connection. Turn it on in Settings under Claude. It is not used in online games or in the lessons."
+      de: "Die Zwischenrufe der Rivalen funktionieren ohne Internet, ihre Antworten auf deine Nachrichten schreibt aber Claude, und dafür braucht es deine Erlaubnis und eine Internetverbindung. Schalte es in den Einstellungen unter Claude ein. In Online-Partien und in den Lektionen wird es nicht genutzt."
   - q:
       en: "Online play doesn't find anyone or invites don't arrive."
       de: "Online wird niemand gefunden oder Einladungen kommen nicht an."
     a:
-      en: "Check that you are signed in to Game Center in the iOS Settings app, that Screen Time allows multiplayer games, and that everyone has the latest version of Driftholm. A quick match needs other players searching at the same time; a private table with friends always works."
-      de: "Prüfe, ob du in der iOS-App „Einstellungen“ bei Game Center angemeldet bist, ob die Bildschirmzeit Mehrspielerspiele erlaubt und ob alle die neueste Version von Driftholm haben. Ein schnelles Spiel braucht andere, die zur selben Zeit suchen; ein privater Tisch mit Freunden klappt immer."
+      en: "Check that you are signed in to Game Center in the iOS Settings app, that Screen Time allows multiplayer games, and that everyone has the latest version of Driftholm. Invites arrive as Game Center notifications, so on the invited iPhone, Settings > Notifications > Game Center must be allowed. A quick match needs other players searching at the same time; a private table with friends always works."
+      de: "Prüfe, ob du in der iOS-App „Einstellungen“ bei Game Center angemeldet bist, ob die Bildschirmzeit Mehrspielerspiele erlaubt und ob alle die neueste Version von Driftholm haben. Einladungen kommen als Game-Center-Mitteilung, darum müssen auf dem eingeladenen iPhone unter Einstellungen > Mitteilungen > Game Center Mitteilungen erlaubt sein. Ein schnelles Spiel braucht andere, die zur selben Zeit suchen; ein privater Tisch mit Freunden klappt immer."
   - q:
       en: "How do I delete my data?"
       de: "Wie lösche ich meine Daten?"
