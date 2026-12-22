@@ -93,7 +93,8 @@ copy `data/apps/driftholm.yaml` to `data/apps/<name>.yaml` and fill it in: leave
 `purchases` or `processors` when the app doesn't use them. Optional: `gameCenterText` replaces the default Game Center
 paragraph (for apps without achievements or leaderboards), and `notes` adds extra privacy sections (see `pintwit.yaml`). The shared legal text lives in
 `layouts/_partials/apps/privacy.md` and `support.md`; the operator's name, address and contact email in
-`[params.apps]` in `hugo.toml`. These URLs go into App Store Connect, so don't rename them.
+`[params.apps]` in `hugo.toml`. These URLs go into App Store Connect, so don't rename them. Each app also gets short
+redirects `/<name>/`, `/<name>/support/` and `/<name>/privacy/`, so an app name must not clash with a top-level page.
 
 ## What not to do
 
